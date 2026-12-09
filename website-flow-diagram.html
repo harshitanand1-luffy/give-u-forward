@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Give U Forward — Website Flow Diagram</title>
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; margin: 0; color: #17251c; background: #fff; }
+    main { max-width: 1100px; margin: 0 auto; padding: 28px 24px 40px; }
+    h1 { font-size: 28px; margin: 0 0 6px; }
+    h2 { margin: 28px 0 8px; font-size: 20px; }
+    p.lead { color: #526259; margin: 0 0 18px; line-height: 1.6; }
+    .card { border: 1px solid #dde7df; border-radius: 14px; padding: 16px; margin: 8px 0 4px; overflow-x: auto; }
+    .notes { border: 1px solid #dde7df; border-radius: 14px; padding: 14px 20px; line-height: 1.7; margin-top: 8px; }
+    .notes li { margin: 4px 0; }
+    pre.mermaid { margin: 0; }
+  </style>
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose' });
+    window.__mermaidReady = mermaid.run().then(() => { document.body.dataset.mermaid = 'ready'; }).catch(() => { document.body.dataset.mermaid = 'error'; });
+  </script>
+</head>
+<body>
+  <main>
+    <h1>Give U Forward — Website Flow Diagram</h1>
+    <p class="lead">Main user journeys, role-based access, and donation lifecycle for the website.</p>
+
+    <h2>1. User journey &amp; roles</h2>
+    <div class="card">
+      <pre class="mermaid">
+flowchart TD
+    A([Visitor opens site\n/ Home]) --> B[Choose account access]
+
+    B --> U[User\n/login/user]
+    B --> N[NGO partner\n/login/ngo]
+    B --> S[Staff\n/login/admin]
+
+    U --> U1{Sign in or Sign up?}
+    U1 -->|Sign in| U2[Enter email/phone + password]
+    U2 -->|Active account| UD[Donor dashboard]
+    U1 -->|Sign up| U3[Enter email + name\nRequest verification code]
+    U3 --> U4[Receive OTP via email\nor dev flow]
+    U4 --> U5[Verify code + create password]
+    U5 --> UD
+
+    N --> N1{Sign in or Sign up?}
+    N1 -->|Sign in| N2[Enter org email + password]
+    N2 -->|Status active| ND[NGO dashboard]
+    N2 -->|Status pending/rejected| NX[Access blocked\nuntil staff decision]
+    N1 -->|Sign up / Activate| N3[Enter org name, email,\nregistration number,\ncompany-issued access key, password]
+    N3 --> N4[Account created\nstatus: pending]
+    N4 --> N5[Staff reviews NGO application]
+    N5 -->|Approved| ND
+    N5 -->|Rejected| NX
+
+    S --> S1{Sign in or Sign up?}
+    S1 -->|Sign in| S2[Enter work email + password]
+    S2 --> SD[Staff dashboard]
+    S1 -->|Activate account| S3[Enter name, email,\ncompany-issued access key, password]
+    S3 --> SD
+
+    UD --> L[Sign out -> Home]
+    ND --> L
+    SD --> L
+      </pre>
+    </div>
+
+    <h2>2. Donation lifecycle (item &amp; pickup)</h2>
+    <div class="card">
+      <pre class="mermaid">
+flowchart LR
+    subgraph Donor
+      D1[Create donation request\nitem details + condition + qty\npickup address/date + 1–5 photos]
+      D6[Track status & timeline]
+    end
+
+    subgraph Staff
+      S1[Review queue:\npending_review]
+      S2{Human checklist\n+ photos match?}
+      S3[Approve\nshared with NGOs]
+      S4[Reject with reason]
+      SA[Approve/Reject pending\nNGO applications]
+    end
+
+    subgraph NGO
+      N1[View available donations]
+      N2[Accept item &\nschedule pickup]
+      N3[Mark picked up]
+      N4[Mark delivered]
+    end
+
+    D1 --> S1
+    S1 --> S2
+    S2 -->|All checks pass| S3
+    S2 -->|Fails / not suitable| S4
+
+    S3 -->|status: available| N1
+    N1 --> N2 -->|status: accepted\npickup scheduled| N3 -->|status: picked_up| N4 -->|status: delivered| D6
+    S4 -->|status: rejected| D6
+
+    SA -.->|activates NGO access| N1
+      </pre>
+    </div>
+
+    <h2>3. Status progression</h2>
+    <div class="card">
+      <pre class="mermaid">
+stateDiagram-v2
+    [*] --> pending_review: Donor submits item + pickup
+    pending_review --> available: Staff approves
+    pending_review --> rejected: Staff rejects (with note)
+    available --> accepted: NGO accepts (pickup scheduled)
+    accepted --> picked_up: NGO/staff marks picked up
+    picked_up --> delivered: NGO/staff marks delivered
+    rejected --> [*]
+    delivered --> [*]
+      </pre>
+    </div>
+
+    <h2>Notes</h2>
+    <ul class="notes">
+      <li><strong>Routes:</strong> <code>/</code> (home), <code>/login/:role</code> with <code>?mode=signin|signup</code> for <code>user|ngo|admin</code>, <code>/dashboard</code> for authenticated users.</li>
+      <li><strong>NGO onboarding:</strong> signup uses an invite/access key and creates a <strong>pending</strong> organisation; staff must approve it before the NGO can sign in.</li>
+      <li><strong>Donor signup:</strong> email OTP verification. <strong>Staff/NGO activation:</strong> company-issued single-use access keys (NGO also provides registration number).</li>
+      <li><strong>Donations:</strong> donor-submitted items (with required photos) enter staff review; only staff-approved items appear to NGOs; progress continues through pickup to delivery with timeline events.</li>
+    </ul>
+  </main>
+</body>
+</html>

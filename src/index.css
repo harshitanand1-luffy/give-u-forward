@@ -1,0 +1,252 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 1rem;
+  }
+
+  body {
+    min-width: 320px;
+    background: #f7faf7;
+    color: #17251c;
+    font-family: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+    text-rendering: optimizeLegibility;
+  }
+
+  button,
+  a,
+  input {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  ::selection {
+    background: #cde7d4;
+    color: #17251c;
+  }
+}
+
+@layer utilities {
+  html.motion-ready [data-reveal] {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+      opacity 650ms cubic-bezier(0.2, 0.7, 0.2, 1),
+      transform 650ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  html.motion-ready [data-reveal].is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  [data-reveal-delay="1"] {
+    --reveal-delay: 100ms;
+  }
+
+  [data-reveal-delay="2"] {
+    --reveal-delay: 200ms;
+  }
+
+  [data-reveal-delay="3"] {
+    --reveal-delay: 300ms;
+  }
+
+  .hero-enter {
+    animation: hero-enter 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .hero-enter-delay {
+    animation-delay: 140ms;
+  }
+
+  .hero-image-hover img {
+    transition: transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .hero-image-hover:hover img {
+    transform: scale(1.035);
+  }
+
+  .ambient-orbit {
+    animation: ambient-drift 15s ease-in-out infinite;
+  }
+
+  .ambient-orbit-slow {
+    animation-duration: 22s;
+    animation-direction: reverse;
+  }
+
+  .status-pulse {
+    animation: status-pulse 2.4s ease-in-out infinite;
+  }
+
+  .trust-float {
+    animation: trust-float 5s ease-in-out infinite;
+  }
+
+  .account-icon {
+    transition:
+      transform 350ms cubic-bezier(0.2, 0.7, 0.2, 1),
+      box-shadow 350ms ease;
+  }
+
+  .group:hover .account-icon {
+    transform: translateY(-4px) rotate(-4deg);
+    box-shadow: 0 12px 24px rgba(36, 131, 75, 0.12);
+  }
+
+  .workflow-card {
+    transition:
+      background-color 300ms ease,
+      transform 300ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .workflow-card:hover {
+    transform: translateY(-3px);
+    background-color: #243a2b;
+  }
+
+  .workflow-icon {
+    transition: transform 300ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .workflow-card:hover .workflow-icon {
+    transform: translateY(-3px) rotate(-5deg);
+  }
+
+  .cta-card {
+    background-image: linear-gradient(115deg, #e4f2e8 0%, #edf6ef 55%, #d9ecde 100%);
+    transition: box-shadow 350ms ease;
+  }
+
+  .cta-card:hover {
+    box-shadow: 0 18px 48px rgba(36, 91, 52, 0.1);
+  }
+
+  .auth-panel-enter {
+    animation: auth-panel-enter 750ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .auth-form-enter > * {
+    animation: auth-form-enter 600ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .auth-form-enter > *:nth-child(2) {
+    animation-delay: 70ms;
+  }
+
+  .auth-form-enter > *:nth-child(3) {
+    animation-delay: 120ms;
+  }
+
+  .auth-form-enter > *:nth-child(4) {
+    animation-delay: 170ms;
+  }
+
+  .auth-form-enter > *:nth-child(5) {
+    animation-delay: 220ms;
+  }
+
+  .auth-orbit {
+    animation: auth-orbit 36s linear infinite;
+  }
+
+  .auth-orbit-small {
+    animation-duration: 28s;
+    animation-direction: reverse;
+  }
+}
+
+@keyframes hero-enter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ambient-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) rotate(7deg);
+  }
+}
+
+@keyframes status-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(36, 131, 75, 0.28);
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgba(36, 131, 75, 0);
+  }
+}
+
+@keyframes trust-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes auth-panel-enter {
+  from {
+    opacity: 0;
+    transform: translateX(-18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes auth-form-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes auth-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
